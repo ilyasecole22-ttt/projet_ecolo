@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>EcoScan Prototype</title>
+  <style>
+    body {
+      font-family: Arial;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .box {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>♻️ EcoScan – Prototype</h2>
+<p>Scanne ou entre un code-barres pour identifier ton produit :</p>
+
+<input id="barcode" placeholder="Ex: 123456" />
+
+<button onclick="searchProduct()">Rechercher</button>
+
+<div id="result" class="box"></div>
+
+<script>
+// --- Base de données simulée ---
+const products = {
+  "123456": {
+    name: "Bouteille plastique",
+    recyclable: true,
+    alternatives: ["Gourde réutilisable"],
+    crafts: ["Pot de fleurs", "Récipient"],
+    recyclingCenters: ["Centre municipal A", "EcoPoint B"]
+  },
+  "404040": {
+    name: "Pile usagée",
+    recyclable: true,
+    alternatives: ["Pile rechargeable"],
+    crafts: [],
+    recyclingCenters: ["Magasin électronique C", "Point collecte D"]
+  },
+  "999999": {
+    name: "Sac plastique jetable",
+    recyclable: false,
+    alternatives: ["Sac en tissu", "Sac réutilisable"],
+    crafts: ["Cerf volant", "Décorations"],
+    recyclingCenters: ["Supermarché E – collecte sacs"]
+  }
+}
+
+function searchProduct() {
+  const code = document.getElementById("barcode").value;
+  const box = document.getElementById("result");
+
+  if (!products[code]) {
+    box.innerHTML = "<b>Produit inconnu</b><br>Aucune donnée disponible.";
+    return;
+  }
+
+  const p = products[code];
+
+  box.innerHTML = `
+    <h3>${p.name}</h3>
+    ✅ Recyclable : ${p.recyclable ? "Oui" : "Non"}<br><br>
+    <b>Alternatives</b>: ${p.alternatives.join(", ")}<br><br>
+    <b>Idées à construire (communautaire)</b>: ${p.crafts.join(", ") || "Aucune"}<br><br>
+    <b>Centres de recyclage proches</b>: ${p.recyclingCenters.join(", ")}
+  `;
+}
+</script>
+
+</body>
+</html>
